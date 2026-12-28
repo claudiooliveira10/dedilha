@@ -463,7 +463,7 @@ private extension PanelNotice {
     static var missingPage: PanelNotice { .init(title: text("Page not found"), advice: text("It was deleted. Edit the key to choose another page.")) }
     static var firstPage: PanelNotice { .init(symbol: "arrow.uturn.backward", title: text("Nothing to go back to"), advice: text("You’re already on the first page.")) }
     static var noRoom: PanelNotice { .init(symbol: "square.grid.3x3.fill", title: text("No room here"), advice: text("Make another key smaller, or add rows to the page.")) }
-    static var needsMac: PanelNotice { .init(symbol: "macbook.slash", title: text("This key needs a Mac"), advice: text("Connect one to use it."), action: .connectMac) }
+    static var needsMac: PanelNotice { .init(symbol: "wifi.slash", title: text("This key needs a Mac"), advice: text("Connect one to use it."), action: .connectMac) }
     static func deleted(_ title: String) -> PanelNotice { .init(symbol: "trash", title: text("“\(title)” deleted"), advice: text("You can still bring it back."), action: .undo) }
     static var edge: PanelNotice { .init(symbol: "square.dashed", title: text("That’s the limit"), advice: text("This key can’t go any further in that direction.")) }
 }

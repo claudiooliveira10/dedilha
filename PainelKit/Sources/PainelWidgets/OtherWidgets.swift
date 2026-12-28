@@ -131,7 +131,7 @@ struct PhotoWidget: View {
                 .accessibilityLabel(say("Photo"))
                 .accessibilityAddTraits(.isImage)
         } else {
-            Notice(symbol: "photo.badge.exclamationmark", title: tile.name, message: say("Photo not on this device yet"))
+            Notice(symbol: "exclamationmark.triangle", title: tile.name, message: say("Photo not on this device yet"))
         }
     }
 }

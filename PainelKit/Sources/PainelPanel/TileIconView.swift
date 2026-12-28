@@ -22,7 +22,7 @@ public struct TileIconView: View {
 
     @ViewBuilder private func content(side: CGFloat) -> some View {
         switch icon {
-        case .symbol(let name): symbol(Self.exists(name) ? name : "questionmark.square.dashed", side: side)
+        case .symbol(let name): symbol(Self.available(name) ?? "questionmark.square.dashed", side: side)
         case .emoji(let emoji): Text(verbatim: emoji).font(.system(size: side * 0.84)).lineLimit(1).minimumScaleFactor(0.2)
         case .app(let bundleID): picture(.appIcon(bundleID: bundleID), side: side, missing: Self.appSymbols[bundleID] ?? "app.dashed")
         case .image(let id): picture(.image(assetID: id), side: side, missing: "photo")
@@ -55,7 +55,14 @@ public struct TileIconView: View {
         "com.apple.freeform": "scribble.variable", "com.apple.calculator": "plus.forwardslash.minus", "com.apple.systempreferences": "gearshape",
     ]
 
-    private static func exists(_ name: String) -> Bool {
+    /// O símbolo, ou o seu nome antigo em sistemas anteriores ao 18; `nil` se não houver nenhum.
+    nonisolated public static func available(_ name: String) -> String? {
+        if exists(name) { return name }
+        let old = name.replacing("arrow.trianglehead.", with: "arrow.").replacing("microphone", with: "mic").replacing("text.document", with: "doc.text").replacing("document", with: "doc")
+        return exists(old) ? old : nil
+    }
+
+    nonisolated private static func exists(_ name: String) -> Bool {
         #if os(macOS)
         NSImage(systemSymbolName: name, accessibilityDescription: nil) != nil
         #else

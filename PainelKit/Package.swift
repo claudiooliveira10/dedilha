@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "PainelKit",
     defaultLocalization: "en",
-    platforms: [.iOS("26.0"), .macOS("26.0")],
+    platforms: [.iOS("17.0"), .macOS("14.0")],
     products: [
         .library(name: "PainelKit", targets: ["PainelModel", "PainelLink", "PainelStore", "PainelThemes", "PainelPanel", "PainelWidgets", "PainelEditor"]),
         .library(name: "PainelMacActions", targets: ["PainelMacActions"]),

@@ -138,7 +138,7 @@ struct PairingView: View {
 
     private var waitForCode: some View {
         VStack(spacing: 20) {
-            message("ipad.landscape.and.iphone", .accentColor, String(localized: "Choose this Mac on your iPad"), String(localized: "Open \(AppInfo.name) on the iPad, choose to connect without the camera, and pick “\(model.macName)”."))
+            message("ipad.landscape", .accentColor, String(localized: "Choose this Mac on your iPad"), String(localized: "Open \(AppInfo.name) on the iPad, choose to connect without the camera, and pick “\(model.macName)”."))
             ProgressView()
         }
     }

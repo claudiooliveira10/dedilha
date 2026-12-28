@@ -1,5 +1,6 @@
 import AVFoundation
 import PainelLink
+import PainelThemes
 import SwiftUI
 
 /// Ligar um Mac: ler o código QR ou comparar seis algarismos. Precisa de uma navegação à volta.
@@ -222,7 +223,7 @@ private struct ScanStep: View {
                     Button("Connect Without the Camera", action: useDigits)
                 }
                 .padding(20)
-                .glassEffect(in: .rect(cornerRadius: 24))
+                .floatingSurface(in: .rect(cornerRadius: 24))
                 .padding()
             }
     }

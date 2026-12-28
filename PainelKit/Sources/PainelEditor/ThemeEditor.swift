@@ -127,7 +127,7 @@ struct ThemeEditor: View {
                         .accessibilityHidden(true)
                     }
                 }
-                Button(loc("Use the Readable Colors"), systemImage: "wand.and.sparkles") { draft.palette = draft.palette.corrected() }
+                Button(loc("Use the Readable Colors"), systemImage: "wand.and.stars") { draft.palette = draft.palette.corrected() }
             }
         } header: { Text(loc("Contrast")) } footer: {
             if !issues.isEmpty { Text(loc("Until you change them, the panel shows the readable color on the right.")) }

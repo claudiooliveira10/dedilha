@@ -2,7 +2,7 @@
 import CoreAudio
 import Foundation
 import PainelModel
-import Synchronization
+import os
 @testable import PainelMacActions
 
 @MainActor final class FakeWorkspace: Workspace {
@@ -55,8 +55,8 @@ import Synchronization
 
 final class FakeScripts: ScriptSending {
     typealias Reply = @Sendable (ScriptEvent) async throws -> ScriptReply
-    private let log = Mutex<[ScriptEvent]>([])
-    private let asked = Mutex<[String]>([])
+    private let log = OSAllocatedUnfairLock<[ScriptEvent]>(initialState: [])
+    private let asked = OSAllocatedUnfairLock<[String]>(initialState: [])
     let status: PermissionStatus
     let reply: Reply
     init(status: PermissionStatus = .granted, reply: @escaping Reply = { _ in .none }) { self.status = status; self.reply = reply }
@@ -81,7 +81,7 @@ final class FakeScripts: ScriptSending {
 }
 
 final class FakeStats: StatsReader {
-    private let count = Mutex<UInt32>(0)
+    private let count = OSAllocatedUnfairLock<UInt32>(initialState: 0)
     func read() -> StatsReading? {
         let n = count.withLock { $0 += 1; return $0 }
         return StatsReading(time: .now, busyTicks: n * 25, idleTicks: n * 75, memoryUsed: 4, memoryTotal: 8, bytesIn: [:], bytesOut: [:])

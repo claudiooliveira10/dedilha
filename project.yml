@@ -2,8 +2,8 @@ name: Painel
 options:
   bundleIdPrefix: pt.cooptec
   deploymentTarget:
-    iOS: "26.0"
-    macOS: "26.0"
+    iOS: "17.0"
+    macOS: "14.0"
   developmentLanguage: en
   knownRegions: [en, pt-PT]
   createIntermediateGroups: true

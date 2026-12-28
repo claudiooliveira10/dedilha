@@ -19,23 +19,21 @@ struct PainelMacApp: App {
             MainWindow(model: model).modifier(WindowPresence(model: model, id: .main))
         }
         .defaultSize(width: 1_040, height: 720)
-        .defaultLaunchBehavior(.suppressed)
+        .openedOnlyByTheApp(restores: true)
         .commands { PanelCommands(model: model) }
 
         Window("Themes", id: WindowID.themes.rawValue) {
             ThemeGallery(store: model.store, target: .mac).modifier(WindowPresence(model: model, id: .themes))
         }
         .defaultSize(width: 900, height: 700)
-        .defaultLaunchBehavior(.suppressed)
-        .restorationBehavior(.disabled)
+        .openedOnlyByTheApp()
         .commandsRemoved()
 
         Window("Pair iPad", id: WindowID.pairing.rawValue) {
             PairingView(model: model).modifier(WindowPresence(model: model, id: .pairing))
         }
         .windowResizability(.contentSize)
-        .defaultLaunchBehavior(.suppressed)
-        .restorationBehavior(.disabled)
+        .openedOnlyByTheApp()
         .commandsRemoved()
 
         Window("Welcome", id: WindowID.welcome.rawValue) {
@@ -43,12 +41,22 @@ struct PainelMacApp: App {
         }
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)
-        .defaultLaunchBehavior(.suppressed)
-        .restorationBehavior(.disabled)
+        .openedOnlyByTheApp()
         .commandsRemoved()
 
         Settings {
             SettingsView(model: model).modifier(WindowPresence(model: model, id: .settings))
+        }
+    }
+}
+
+private extension Scene {
+    /// Antes do macOS 15 o sistema abre sempre a primeira janela: ver `closeUnaskedWindow`.
+    func openedOnlyByTheApp(restores: Bool = false) -> some Scene {
+        if #available(macOS 15, *) {
+            return defaultLaunchBehavior(.suppressed).restorationBehavior(restores ? .automatic : .disabled)
+        } else {
+            return self
         }
     }
 }
@@ -70,6 +78,11 @@ enum AppInfo {
         } else if !Self.wasOpenedAtLogin {
             model.show(.main)
         }
+        if #unavailable(macOS 15), model.isFirstLaunch || Self.wasOpenedAtLogin { closeUnaskedWindow() }
+    }
+
+    private func closeUnaskedWindow() {
+        Task { NSApp.windows.first { $0.identifier?.rawValue.hasPrefix(WindowID.main.rawValue) == true }?.close() }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {

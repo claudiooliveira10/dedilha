@@ -1,7 +1,8 @@
 import Foundation
+import PainelPanel
 
-/// Símbolos SF escolhidos para teclas, com pesquisa em português e inglês. Só símbolos que existem desde a versão 26
-/// e que a Apple não reserva para os seus produtos.
+/// Símbolos SF escolhidos para teclas, com pesquisa em português e inglês. Os que o sistema não tem ficam de fora;
+/// nenhum é dos que a Apple reserva para os seus produtos.
 struct SymbolLibrary: Decodable, Sendable {
     struct Category: Decodable, Sendable, Identifiable {
         let id: String
@@ -9,7 +10,7 @@ struct SymbolLibrary: Decodable, Sendable {
         var title: String { Bundle.module.localizedString(forKey: "symbols.\(id)", value: id, table: nil) }
     }
 
-    let categories: [Category]
+    private(set) var categories: [Category]
     /// Palavra comum, sem acentos -> inícios de partes do nome do símbolo.
     let terms: [String: [String]]
     /// Nomes em português dos símbolos, e o que cada final acrescenta: "bell.slash" é "Sino" com "com traço".
@@ -17,8 +18,9 @@ struct SymbolLibrary: Decodable, Sendable {
 
     static let shared: SymbolLibrary = {
         guard let url = Bundle.module.url(forResource: "symbols", withExtension: "json"), let data = try? Data(contentsOf: url),
-              let library = try? JSONDecoder().decode(SymbolLibrary.self, from: data)
+              var library = try? JSONDecoder().decode(SymbolLibrary.self, from: data)
         else { preconditionFailure("symbols.json em falta ou inválido no pacote") }
+        library.categories = library.categories.map { Category(id: $0.id, symbols: $0.symbols.filter { TileIconView.available($0) == $0 }) }
         return library
     }()
 

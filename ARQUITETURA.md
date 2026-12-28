@@ -1,7 +1,7 @@
 # Arquitetura — Dedilha (nome interno: Painel)
 
 O nome visível vive num só sítio (`APP_DISPLAY_NAME` em `project.yml`); em código usa-se sempre `Bundle.main` ou `Painel*`.
-Bundle ID: `pt.cooptec.painel`, igual em iPad e Mac. Mínimo: iPadOS 26.0 e macOS 26.0: API de 27 só com `#available`.
+Bundle ID: `pt.cooptec.painel`, igual em iPad e Mac. Mínimo: iPadOS 17.0 e macOS 14.0 (por causa de `@Observable`): API mais recente só com `#available`; os equivalentes estão em `PainelThemes/OlderSystems.swift` e `PainelModel/Changes.swift`.
 Swift 6, SwiftUI, `@Observable`, sem dependências externas. Grátis: nada de compras, contas, anúncios, telemetria ou bloqueios "Pro".
 
 ## Regras de produto

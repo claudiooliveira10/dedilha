@@ -38,7 +38,7 @@ public struct AddTileView: View {
                     Label(added.text, systemImage: added.item == nil ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
-                        .glassEffect()
+                        .floatingSurface()
                         .padding(.bottom, 10)
                         .transition(.opacity)
                 }

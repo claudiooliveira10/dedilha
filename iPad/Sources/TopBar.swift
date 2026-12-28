@@ -21,7 +21,7 @@ struct TopBar: View {
         .padding(.trailing, session.isEditing ? 8 : 0)
         .padding(.top, 4)
         // Afasta-se dos botões da janela, quando a app não ocupa o ecrã inteiro.
-        .containerCornerOffset(.leading, sizeToFit: true)
+        .clearOfWindowControls()
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 

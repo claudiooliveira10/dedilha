@@ -22,8 +22,7 @@ struct MainWindow: View {
             }
             .environment(model.widgets)
             .toolbar { tools }
-            .toolbar(removing: .title)
-            .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+            .withoutTitleBar()
             .sheet(isPresented: $addsTile) {
                 AddTileView(store: model.store, pageID: session.page, catalog: model.catalog) { session.selection = $0 }
                     .environment(model.widgets)
@@ -44,7 +43,7 @@ struct MainWindow: View {
 
     @ToolbarContentBuilder private var tools: some ToolbarContent {
         // Sem título, os botões iam para a esquerda.
-        ToolbarSpacer(.flexible)
+        if #available(macOS 26, *) { ToolbarSpacer(.flexible) }
         if session.isEditing {
             ToolbarItemGroup {
                 Button("Undo", systemImage: "arrow.uturn.backward") { model.store.undo() }.disabled(!model.store.canUndo).help("Undo")
@@ -109,5 +108,15 @@ struct PanelCommands: Commands {
     private func undo(_ textAction: String, if isPossible: KeyPath<UndoManager, Bool>, panel: () -> Void) {
         let text = NSApp.keyWindow?.firstResponder as? NSText
         if text?.undoManager?[keyPath: isPossible] == true { NSApp.sendAction(Selector(textAction), to: nil, from: nil) } else { panel() }
+    }
+}
+
+private extension View {
+    @ViewBuilder func withoutTitleBar() -> some View {
+        if #available(macOS 15, *) {
+            toolbar(removing: .title).toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+        } else {
+            toolbarBackground(.hidden, for: .windowToolbar)
+        }
     }
 }

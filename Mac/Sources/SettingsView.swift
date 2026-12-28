@@ -9,13 +9,13 @@ struct SettingsView: View {
 
     var body: some View {
         TabView {
-            Tab("General", systemImage: "gearshape") { GeneralSettings(model: model) }
-            Tab("Theme", systemImage: "paintpalette") { ThemeSettings(model: model) }
-            Tab("iPad", systemImage: "ipad.landscape") { PadSettings(model: model) }
-            Tab("AI Usage", systemImage: "gauge.with.needle") { AIUsageSettings(model: model) }
-            Tab("Permissions", systemImage: "hand.raised") { Form { PermissionList(model: model) }.formStyle(.grouped) }
-            Tab("Privacy", systemImage: "lock.shield") { PrivacySettings() }
-            Tab("Credits", systemImage: "info.circle") { CreditsSettings() }
+            GeneralSettings(model: model).tabItem { Label("General", systemImage: "gearshape") }
+            ThemeSettings(model: model).tabItem { Label("Theme", systemImage: "paintpalette") }
+            PadSettings(model: model).tabItem { Label("iPad", systemImage: "ipad.landscape") }
+            AIUsageSettings(model: model).tabItem { Label("AI Usage", systemImage: "gauge.with.needle") }
+            Form { PermissionList(model: model) }.formStyle(.grouped).tabItem { Label("Permissions", systemImage: "hand.raised") }
+            PrivacySettings().tabItem { Label("Privacy", systemImage: "lock.shield") }
+            CreditsSettings().tabItem { Label("Credits", systemImage: "info.circle") }
         }
         .frame(width: 600, height: 460)
     }

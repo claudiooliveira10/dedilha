@@ -131,7 +131,7 @@ import SystemConfiguration
     private func follow<Value: Equatable & Sendable>(_ value: @escaping @MainActor @Sendable () -> Value, then action: @escaping @MainActor (Value) -> Void) {
         tasks.append(Task {
             var last: Value?
-            for await new in Observations(value) where new != last {
+            for await new in changes(of: value) where new != last {
                 last = new
                 action(new)
             }

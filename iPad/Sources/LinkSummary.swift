@@ -15,7 +15,7 @@ struct LinkSummary {
     @MainActor init(_ link: MacLink, usesMac: Bool) {
         let client = link.client
         guard usesMac, !client.trusted.isEmpty || client.status.isProblem else {
-            self.init(symbol: "macbook.slash", title: String(localized: "No Mac"),
+            self.init(symbol: "wifi.slash", title: String(localized: "No Mac"),
                       advice: String(localized: "Clocks, timers, weather, notes and photos work without one. Connect a Mac to use the other keys."), fix: .pair)
             return
         }

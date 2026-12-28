@@ -20,7 +20,7 @@ Em desenvolvimento. Ainda não está na App Store.
 
 ## Compilar
 
-Precisa de macOS 26, Xcode 26 e [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+A app corre a partir do iPadOS 17 e do macOS 14. Para a compilar precisa do Xcode 26 e [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
 Scripts/build.sh mac

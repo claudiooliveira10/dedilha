@@ -14,14 +14,14 @@ private struct BackgroundCanvas: View, Equatable {
     var body: some View {
         if theme.increasedContrast {
             theme.background
-        } else if theme.theme.pattern == .malha {
+        } else if theme.theme.pattern == .malha, #available(iOS 18, macOS 15, *) {
             mesh
         } else {
             Canvas(opaque: true) { ctx, size in PatternPainter(theme: theme, size: size).paint(ctx) }
         }
     }
 
-    private var mesh: some View {
+    @available(iOS 18, macOS 15, *) private var mesh: some View {
         let a = theme.background, b = theme.background2, m = theme.motif.color
         let soft = theme.bg.mixed(theme.motif, 0.5).color
         return MeshGradient(width: 4, height: 3, points: [
@@ -47,7 +47,7 @@ struct PatternPainter {
         switch theme.theme.pattern {
         case .liso: plain(ctx)
         case .gradiente: glow(ctx)
-        case .malha: break // desenhada com MeshGradient
+        case .malha: glow(ctx) // só antes do iOS 18: os outros usam MeshGradient
         case .grao: grain(ctx, &rng)
         case .riscas: stripes(ctx, &rng)
         case .quadricula: grid(ctx, &rng)

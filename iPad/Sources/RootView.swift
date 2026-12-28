@@ -52,12 +52,12 @@ private struct SheetContent: View {
                 // A galeria traz a sua navegação e barra; o botão de fechar fica numa barra em baixo, sem tapar nada.
                 ThemeGallery(store: session.store, target: .pad)
                     .safeAreaInset(edge: .bottom, spacing: 0) {
-                        Button("Done") { dismiss() }.buttonStyle(.glassProminent).controlSize(.large)
+                        Button("Done") { dismiss() }.prominentButton().controlSize(.large)
                             .frame(maxWidth: .infinity, alignment: .trailing)
                             .padding(.horizontal).padding(.vertical, 10)
                             .background(.bar)
                     }
-                    .presentationSizing(.page)
+                    .pageSizedSheet()
             case .addTile:
                 AddTileView(store: session.store, pageID: session.page, catalog: session.catalog) { session.selection = $0 }
             }

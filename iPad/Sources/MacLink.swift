@@ -43,7 +43,7 @@ import PainelStore
         tasks = [
             Task { [weak self] in for await message in messages { self?.received(message) } },
             Task { [weak self] in
-                for await isConnected in Observations({ client.status.isConnected }) where !isConnected { self?.disconnected() }
+                for await isConnected in changes(of: { client.status.isConnected }) where !isConnected { self?.disconnected() }
             },
         ]
         if preferences.usesMac { client.start() }

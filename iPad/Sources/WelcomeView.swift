@@ -1,3 +1,4 @@
+import PainelThemes
 import SwiftUI
 
 /// Uma só folha, por cima do painel já utilizável: ligar um Mac, ou começar já sem ele.
@@ -23,7 +24,7 @@ struct WelcomeView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .safeAreaBar(edge: .bottom) {
+        .bottomBar {
             VStack(spacing: 10) {
                 Button { model.finishWelcome(then: .pairing) } label: { Text("Connect a Mac").frame(maxWidth: 360) }.buttonStyle(.borderedProminent)
                 Button { model.useWithoutMac() } label: { Text("Use Without a Mac").frame(maxWidth: 360) }.buttonStyle(.bordered)
