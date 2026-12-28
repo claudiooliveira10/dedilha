@@ -9,6 +9,7 @@ O iPad como painel de teclas e widgets para o Mac. As alterações feitas num ap
 ## O que faz
 
 - Teclas para abrir apps e sites, correr atalhos, controlar o volume e a música.
+- Teclas que abrem apps do próprio iPad, mesmo sem o Mac.
 - Widgets: relógio, agenda, notas, meteorologia, temporizadores, o que está a tocar e limites de uso de IA.
 - 90 temas desenhados em código e um editor para criar outros.
 - Uma extensão do Chrome opcional, para mostrar no painel o que toca no navegador.
@@ -29,9 +30,17 @@ Scripts/build.sh ipad
 
 O primeiro comando assina a app só para o próprio Mac; o segundo compila para o simulador. Para instalar num iPad, crie `Config/Signing.local.xcconfig` com `DEVELOPMENT_TEAM = <a sua equipa>` e abra o projeto no Xcode.
 
-Testes: `cd PainelKit && swift test`
-
 A extensão do Chrome está em `Extensao/` e carrega-se em `chrome://extensions`, com o modo de programador ligado.
+
+## Limites conhecidos
+
+- O iPad só abre apps que tenham um endereço próprio (`youtube://`). O Relógio, a Calculadora e a Câmara, por exemplo, não deixam.
+- As percentagens do Claude chegam pela linha de estado do Claude Code no Terminal; não mudam com o uso noutras apps.
+- Ainda não foi testada em aparelhos com iPadOS 17 ou macOS 14, nem num Mac Intel.
+
+## Testes
+
+`cd PainelKit && swift test`
 
 O desenho interno está em [ARQUITETURA.md](ARQUITETURA.md).
 
