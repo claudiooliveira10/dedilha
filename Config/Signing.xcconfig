@@ -1,0 +1,4 @@
+// A equipa de assinatura fica em Signing.local.xcconfig, que não vai para o git:
+//   DEVELOPMENT_TEAM = ABCDE12345
+CODE_SIGN_STYLE = Automatic
+#include? "Signing.local.xcconfig"

@@ -1,0 +1,1 @@
+// PainelStore: ver ARQUITETURA.md

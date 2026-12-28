@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "description": "__MSG_description__",
+  "version": "1.1",
+  "default_locale": "en",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqi+hK/g4tg8a7XkQhq7aC04LqEQn03wdPbjZUmK6bqxkwHgVv5+tbsXoOWAWYH3WNnXV84Df8iAQuS6vtdCcFqkexeJaIGMazlmNVZUVv/kSkEHN5dWPOrd/Ddi5I6oY2F2+tg5Oo/Sh5j/liNrWhSo8S7pJAAGgRQkXiUXjajfoJkRBsqDqLUUc77upQwEsM3viXpEEejZf/0e8rESfEqR8VX6yHctjrJBDsTHCytHqoiA5XekzOJoxBEff/LF19YuscGmWNorilaYUojnGwf80s2CIJwQ9KezZTBx2WRmsah5NYVZH8VfGeiUvLULDpYrthO63cDW9ArL0Y5ctVQIDAQAB",
+  "background": { "service_worker": "background.js" },
+  "permissions": ["scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["page.js"], "run_at": "document_start", "all_frames": true, "world": "MAIN" },
+    { "matches": ["http://*/*", "https://*/*"], "js": ["relay.js"], "run_at": "document_start", "all_frames": true }
+  ]
+}

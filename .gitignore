@@ -1,0 +1,6 @@
+.DS_Store
+Painel.xcodeproj/
+.build/
+.swiftpm/
+Config/Signing.local.xcconfig
+*.sync-conflict-*

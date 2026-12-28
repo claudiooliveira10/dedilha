@@ -1,0 +1,1965 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ Panel": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Painel %@"
+          }
+        }
+      }
+    },
+    "1. Set this command as the status line of Claude Code": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Ponha este comando como linha de estado do Claude Code"
+          }
+        }
+      }
+    },
+    "2. Claude": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Claude"
+          }
+        }
+      }
+    },
+    "A key on your panel wants to open another app with:\n\n%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma tecla do seu painel quer abrir outra app com:\n\n%@"
+          }
+        }
+      }
+    },
+    "A panel of keys and widgets that controls your Mac, in a window, in the menu bar or on your iPad.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um painel de teclas e widgets que controla o seu Mac, numa janela, na barra de menus ou no iPad."
+          }
+        }
+      }
+    },
+    "Access was refused. Turn it on in System Settings, under Automation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O acesso foi recusado. Ative-o nas Definições do Sistema, em Automatização."
+          }
+        }
+      }
+    },
+    "Access was refused. Turn it on in System Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O acesso foi recusado. Ative-o nas Definições do Sistema."
+          }
+        }
+      }
+    },
+    "Add": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar"
+          }
+        }
+      }
+    },
+    "Add a key, a widget or a page": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar uma tecla, um widget ou uma página"
+          }
+        }
+      }
+    },
+    "AI Usage": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uso de IA"
+          }
+        }
+      }
+    },
+    "All pages, keys and themes on this Mac and on connected iPads are replaced by the ones in “%@”. You can undo this until you quit.\n\nKeys in this file can open websites, run your shortcuts and copy text. Import only files you trust.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas as páginas, teclas e temas deste Mac e dos iPads ligados são substituídos pelos de “%@”. Pode anular até sair da app.\n\nAs teclas deste ficheiro podem abrir sites, executar os seus atalhos e copiar texto. Importe só ficheiros em que confia."
+          }
+        }
+      }
+    },
+    "Allow": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir"
+          }
+        }
+      }
+    },
+    "Allow it only if both screens show exactly the same number.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permita só se os dois ecrãs mostrarem exatamente o mesmo número."
+          }
+        }
+      }
+    },
+    "Allow “%@”?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir “%@”?"
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitido"
+          }
+        }
+      }
+    },
+    "Always open links to “%@” without asking": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir sempre endereços de “%@” sem perguntar"
+          }
+        }
+      }
+    },
+    "Ask Again": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar a perguntar"
+          }
+        }
+      }
+    },
+    "Calendar": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendário"
+          }
+        }
+      }
+    },
+    "Calendar and Reminders": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar and Reminders"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendário e lembretes"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "CC BY 4.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CC BY 4.0"
+          }
+        }
+      }
+    },
+    "Check the number on the iPad and confirm it there too.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifique o número no iPad e confirme também lá."
+          }
+        }
+      }
+    },
+    "Choose a theme": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher um tema"
+          }
+        }
+      }
+    },
+    "Choose Folder…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher pasta…"
+          }
+        }
+      }
+    },
+    "Choose the folder ~/%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha a pasta ~/%@"
+          }
+        }
+      }
+    },
+    "Choose this Mac on your iPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha este Mac no iPad"
+          }
+        }
+      }
+    },
+    "Choose…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher…"
+          }
+        }
+      }
+    },
+    "Claude Code gives its limits to its status line in Terminal, on Pro and Max plans, after the first answer. Use it once there before choosing the folder. The values update only when you use it in Terminal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Claude Code dá os limites à linha de estado no Terminal, nos planos Pro e Max, depois da primeira resposta. Use-o lá uma vez antes de escolher a pasta. Os valores só se atualizam quando o usa no Terminal."
+          }
+        }
+      }
+    },
+    "Codex": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codex"
+          }
+        }
+      }
+    },
+    "Codex writes its limits on this Mac each time you use it. The value shown is from the last time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Codex escreve os limites neste Mac sempre que o usa. O valor mostrado é o da última vez."
+          }
+        }
+      }
+    },
+    "Confirm on “%@”": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirme em “%@”"
+          }
+        }
+      }
+    },
+    "Connected and in sync": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligado e em sintonia"
+          }
+        }
+      }
+    },
+    "Connections from iPads were turned off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As ligações dos iPads foram desligadas."
+          }
+        }
+      }
+    },
+    "Continue…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar…"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiado"
+          }
+        }
+      }
+    },
+    "Copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar"
+          }
+        }
+      }
+    },
+    "Credits": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créditos"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Don’t Allow": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não permitir"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar"
+          }
+        }
+      }
+    },
+    "Edit Panel": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar painel"
+          }
+        }
+      }
+    },
+    "Edit the panel": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar o painel"
+          }
+        }
+      }
+    },
+    "Export Anyway": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar mesmo assim"
+          }
+        }
+      }
+    },
+    "Export Panel…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar painel…"
+          }
+        }
+      }
+    },
+    "Export…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar…"
+          }
+        }
+      }
+    },
+    "Finish Editing": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminar edição"
+          }
+        }
+      }
+    },
+    "Forget iPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquecer iPad"
+          }
+        }
+      }
+    },
+    "Forget “%@”?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquecer “%@”?"
+          }
+        }
+      }
+    },
+    "Forget…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquecer…"
+          }
+        }
+      }
+    },
+    "General": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geral"
+          }
+        }
+      }
+    },
+    "GeoNames": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GeoNames"
+          }
+        }
+      }
+    },
+    "Go back to the panel from before pairing": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar ao painel de antes de emparelhar"
+          }
+        }
+      }
+    },
+    "If you turn them on, it also receives what plays in the browser and your AI usage percentages and reset times. Both are read on this Mac and aren’t saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se as ligar, recebe também o que toca no navegador e as percentagens e horas de renovação do seu uso de IA. Ambos são lidos neste Mac e não ficam guardados."
+          }
+        }
+      }
+    },
+    "If you use the weather widget, the city you search for and its approximate location are sent to Open-Meteo, which also sees your IP address. Without that widget, Open-Meteo receives nothing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usar o widget de meteorologia, a cidade que procurar e a sua localização aproximada são enviadas à Open-Meteo, que também vê o seu endereço IP. Sem esse widget, a Open-Meteo não recebe nada."
+          }
+        }
+      }
+    },
+    "Import Panel…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar painel…"
+          }
+        }
+      }
+    },
+    "Import…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar…"
+          }
+        }
+      }
+    },
+    "iPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad"
+          }
+        }
+      }
+    },
+    "iPad connection is off": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A ligação ao iPad está desligada"
+          }
+        }
+      }
+    },
+    "Is this number on “%@”?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este número está em “%@”?"
+          }
+        }
+      }
+    },
+    "It connects on its own when this app is open on the Mac and both devices are on the same network.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liga-se sozinho quando esta app está aberta no Mac e os dois aparelhos estão na mesma rede."
+          }
+        }
+      }
+    },
+    "It disconnects now and can’t control this Mac until you pair it again. Its copy of the panel stays on it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desliga-se já e não pode controlar este Mac até o emparelhar de novo. A cópia do painel que lá está mantém-se."
+          }
+        }
+      }
+    },
+    "It replaces the current panel on this Mac and on connected iPads. You can undo this until you quit.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Substitui o painel atual neste Mac e nos iPads ligados. Pode anular até sair da app."
+          }
+        }
+      }
+    },
+    "It will be able to edit this panel, open apps, run shortcuts and control sound on this Mac. It will also see which apps and shortcuts you have, the app in front and what is playing. You can remove it at any time in Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai poder editar este painel, abrir apps, executar atalhos e controlar o som neste Mac. Vai também ver que apps e atalhos tem, a app à frente e o que está a tocar. Pode removê-lo quando quiser nas Definições."
+          }
+        }
+      }
+    },
+    "It’s Different": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É diferente"
+          }
+        }
+      }
+    },
+    "It’s the Same, Allow": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É igual, permitir"
+          }
+        }
+      }
+    },
+    "Keeps the iPad working after you restart the Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantém o iPad a funcionar depois de reiniciar o Mac."
+          }
+        }
+      }
+    },
+    "Key or Widget…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tecla ou widget…"
+          }
+        }
+      }
+    },
+    "Last connected %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última ligação: %@"
+          }
+        }
+      }
+    },
+    "Let paired iPads connect": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixar ligar os iPads emparelhados"
+          }
+        }
+      }
+    },
+    "Licenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenças"
+          }
+        }
+      }
+    },
+    "Links that open without asking": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endereços que se abrem sem perguntar"
+          }
+        }
+      }
+    },
+    "Local network": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rede local"
+          }
+        }
+      }
+    },
+    "macOS is waiting for your approval.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS está à espera da sua aprovação."
+          }
+        }
+      }
+    },
+    "Match light and dark appearance": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acompanhar o aspeto claro e escuro"
+          }
+        }
+      }
+    },
+    "Music": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Música"
+          }
+        }
+      }
+    },
+    "Needs the Dedilha extension in Chrome, Edge or Brave. It talks only to this app, on this Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precisa da extensão Dedilha no Chrome, no Edge ou no Brave. Só fala com esta app, neste Mac."
+          }
+        }
+      }
+    },
+    "New Page": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova página"
+          }
+        }
+      }
+    },
+    "No iPad is paired yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda não há nenhum iPad emparelhado."
+          }
+        }
+      }
+    },
+    "No iPad paired": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum iPad emparelhado"
+          }
+        }
+      }
+    },
+    "Not paired": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não emparelhado"
+          }
+        }
+      }
+    },
+    "Nothing is playing. Open Music or Spotify and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há nada a tocar. Abra a Música ou o Spotify e tente de novo."
+          }
+        }
+      }
+    },
+    "Now Playing": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A tocar agora"
+          }
+        }
+      }
+    },
+    "Off": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligado"
+          }
+        }
+      }
+    },
+    "On, but there are no limits in this folder yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligado, mas ainda não há limites nesta pasta"
+          }
+        }
+      }
+    },
+    "On. Last reading: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligado. Última leitura: %@"
+          }
+        }
+      }
+    },
+    "Only iPads you allowed can connect. The connection is encrypted and stays on your local network.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só se ligam os iPads que permitiu. A ligação é cifrada e não sai da sua rede local."
+          }
+        }
+      }
+    },
+    "Open": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir"
+          }
+        }
+      }
+    },
+    "Open %@ on the iPad, choose to connect a Mac, and point the camera at this code.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra a app %@ no iPad, escolha ligar um Mac e aponte a câmara a este código."
+          }
+        }
+      }
+    },
+    "Open %@ on the iPad, choose to connect without the camera, and pick “%@”.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra a app %1$@ no iPad, escolha ligar sem câmara e selecione “%2$@”."
+          }
+        }
+      }
+    },
+    "Open %@ on the iPad, on the same network.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra a app %@ no iPad, na mesma rede."
+          }
+        }
+      }
+    },
+    "Open at login": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ao iniciar sessão"
+          }
+        }
+      }
+    },
+    "Open Login Items": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir itens de início de sessão"
+          }
+        }
+      }
+    },
+    "Open Panel": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir painel"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir definições"
+          }
+        }
+      }
+    },
+    "Open System Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Definições do Sistema"
+          }
+        }
+      }
+    },
+    "Open this address?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir este endereço?"
+          }
+        }
+      }
+    },
+    "Open-Meteo": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-Meteo"
+          }
+        }
+      }
+    },
+    "Open-Meteo says its logs, which may include that location, are deleted after 90 days.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Open-Meteo diz que os seus registos, que podem incluir essa localização, são apagados ao fim de 90 dias."
+          }
+        }
+      }
+    },
+    "Open-Meteo terms and privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termos e privacidade da Open-Meteo"
+          }
+        }
+      }
+    },
+    "Pair an iPad with this Mac": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhar um iPad com este Mac"
+          }
+        }
+      }
+    },
+    "Pair iPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhar iPad"
+          }
+        }
+      }
+    },
+    "Pair iPad…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhar iPad…"
+          }
+        }
+      }
+    },
+    "Pair one to control this Mac from it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhe um para controlar este Mac a partir dele."
+          }
+        }
+      }
+    },
+    "Paired iPads": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPads emparelhados"
+          }
+        }
+      }
+    },
+    "Pairing QR code": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código QR de emparelhamento"
+          }
+        }
+      }
+    },
+    "Pairing stopped": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparelhamento interrompido"
+          }
+        }
+      }
+    },
+    "Panel": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Painel"
+          }
+        }
+      }
+    },
+    "Permissions": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissões"
+          }
+        }
+      }
+    },
+    "Permissions are asked only when needed": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As permissões só são pedidas quando fazem falta"
+          }
+        }
+      }
+    },
+    "Play a sound": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocar um som"
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacidade"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sair"
+          }
+        }
+      }
+    },
+    "Quit %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sair da app %@"
+          }
+        }
+      }
+    },
+    "Redo": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refazer"
+          }
+        }
+      }
+    },
+    "Reminders": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lembretes"
+          }
+        }
+      }
+    },
+    "Replace": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Substituir"
+          }
+        }
+      }
+    },
+    "Replace it with a saved one": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Substituir por um guardado"
+          }
+        }
+      }
+    },
+    "Replace your panel?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Substituir o seu painel?"
+          }
+        }
+      }
+    },
+    "Restore": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repor"
+          }
+        }
+      }
+    },
+    "Restore the panel from before pairing?": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repor o painel de antes de emparelhar?"
+          }
+        }
+      }
+    },
+    "Restore…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repor…"
+          }
+        }
+      }
+    },
+    "Same theme on iPad and Mac": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesmo tema no iPad e no Mac"
+          }
+        }
+      }
+    },
+    "Save a copy of your panel": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar uma cópia do seu painel"
+          }
+        }
+      }
+    },
+    "Scan with your iPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leia com o iPad"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definições"
+          }
+        }
+      }
+    },
+    "Shortcuts": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atalhos"
+          }
+        }
+      }
+    },
+    "Show what plays in the browser": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar o que toca no navegador"
+          }
+        }
+      }
+    },
+    "Some images are missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faltam algumas imagens"
+          }
+        }
+      }
+    },
+    "Spotify": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotify"
+          }
+        }
+      }
+    },
+    "That isn’t the right folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essa não é a pasta certa"
+          }
+        }
+      }
+    },
+    "The app contains no third-party code. Symbols are Apple’s SF Symbols.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A app não contém código de terceiros. Os símbolos são os SF Symbols da Apple."
+          }
+        }
+      }
+    },
+    "The app never asks to record the screen, to use Accessibility or for an account.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A app nunca pede para gravar o ecrã, usar a Acessibilidade nem criar conta."
+          }
+        }
+      }
+    },
+    "The app only reads the percentages and reset times in these folders. It never uses your sign-in to these services. Your iPad receives the percentages.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A app só lê as percentagens e as horas de renovação nestas pastas. Nunca usa o seu início de sessão nesses serviços. O iPad recebe as percentagens."
+          }
+        }
+      }
+    },
+    "The app stays in the menu bar, ready for your iPad.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A app fica na barra de menus, pronta para o seu iPad."
+          }
+        }
+      }
+    },
+    "The appointments and reminders widgets read the calendars and reminders on this device, only after you allow it. They are shown, never changed, saved or sent to the other device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The appointments and reminders widgets read the calendars and reminders on this device, only after you allow it. They are shown, never changed, saved or sent to the other device."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os widgets de compromissos e lembretes leem os calendários e lembretes deste aparelho, e só depois de o permitir. São mostrados, nunca alterados, guardados nem enviados para o outro aparelho."
+          }
+        }
+      }
+    },
+    "The current sound device doesn’t allow this. Choose another in Sound settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O dispositivo de som atual não permite isto. Escolha outro nas definições de Som."
+          }
+        }
+      }
+    },
+    "The file has your pages, keys, notes, themes and images. It isn’t encrypted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ficheiro tem as suas páginas, teclas, notas, temas e imagens. Não é cifrado."
+          }
+        }
+      }
+    },
+    "The iPad and the Mac talk directly over your local network, with encryption. Nothing goes through our servers.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPad e o Mac comunicam diretamente pela sua rede local, com cifra. Nada passa por servidores nossos."
+          }
+        }
+      }
+    },
+    "The Mac couldn’t finish this action. Try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mac não conseguiu concluir esta ação. Tente de novo."
+          }
+        }
+      }
+    },
+    "The panel was not exported": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O painel não foi exportado"
+          }
+        }
+      }
+    },
+    "The panel was not imported": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O painel não foi importado"
+          }
+        }
+      }
+    },
+    "The panel works on this Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O painel funciona neste Mac."
+          }
+        }
+      }
+    },
+    "The panels on the two devices are joined. This Mac keeps a copy of its own, which you can restore in Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os painéis dos dois aparelhos juntam-se. Este Mac guarda uma cópia do seu, que pode repor nas Definições."
+          }
+        }
+      }
+    },
+    "Theme": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema"
+          }
+        }
+      }
+    },
+    "Themes": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temas"
+          }
+        }
+      }
+    },
+    "Themes…": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temas…"
+          }
+        }
+      }
+    },
+    "This Mac doesn’t have all the images in your panel yet, so the file won’t have them either. To include them, connect the iPad where you added them and export again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este Mac ainda não tem todas as imagens do seu painel, por isso o ficheiro também não as vai ter. Para as incluir, ligue o iPad onde as adicionou e exporte de novo."
+          }
+        }
+      }
+    },
+    "This needs your permission. Open Settings › Permissions to allow it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isto precisa da sua permissão. Abra Definições › Permissões para a dar."
+          }
+        }
+      }
+    },
+    "To list and run your shortcuts. macOS asks the first time you use one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para listar e executar os seus atalhos. O macOS pergunta na primeira vez que usar um."
+          }
+        }
+      }
+    },
+    "To play, pause and show the track. macOS asks the first time you use it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para tocar, pausar e mostrar a faixa. O macOS pergunta na primeira vez que usar."
+          }
+        }
+      }
+    },
+    "To play, pause and show the track. Open the app to check access.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para tocar, pausar e mostrar a faixa. Abra a app para verificar o acesso."
+          }
+        }
+      }
+    },
+    "To show what is coming up. macOS asks the first time you use the widget.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para mostrar o que aí vem. O macOS pergunta na primeira vez que usar o widget."
+          }
+        }
+      }
+    },
+    "To talk to your iPad. macOS asks the first time you pair one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para falar com o iPad. O macOS pergunta na primeira vez que emparelhar um."
+          }
+        }
+      }
+    },
+    "Trackpad feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resposta do trackpad"
+          }
+        }
+      }
+    },
+    "Try Again": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentar de novo"
+          }
+        }
+      }
+    },
+    "Turn Off": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligar"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anular"
+          }
+        }
+      }
+    },
+    "Use a Number Instead": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar antes um número"
+          }
+        }
+      }
+    },
+    "Use a QR Code Instead": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar antes um código QR"
+          }
+        }
+      }
+    },
+    "Use on This Mac": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar neste Mac"
+          }
+        }
+      }
+    },
+    "Use This Folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar esta pasta"
+          }
+        }
+      }
+    },
+    "Valid for": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válido durante"
+          }
+        }
+      }
+    },
+    "Version": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versão"
+          }
+        }
+      }
+    },
+    "Waiting for your iPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À espera do iPad"
+          }
+        }
+      }
+    },
+    "Weather": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meteorologia"
+          }
+        }
+      }
+    },
+    "Weather data by Open-Meteo, under CC BY 4.0. Values are rounded. City names by GeoNames, under CC BY 4.0.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dados meteorológicos da Open-Meteo, com licença CC BY 4.0. Os valores são arredondados. Nomes de cidades da GeoNames, com licença CC BY 4.0."
+          }
+        }
+      }
+    },
+    "Welcome": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boas-vindas"
+          }
+        }
+      }
+    },
+    "Welcome Guide": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guia de boas-vindas"
+          }
+        }
+      }
+    },
+    "Welcome to %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boas-vindas à app %@"
+          }
+        }
+      }
+    },
+    "What Goes Out": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que sai"
+          }
+        }
+      }
+    },
+    "What Stays With You": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que fica consigo"
+          }
+        }
+      }
+    },
+    "When You Press a Key": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao premir uma tecla"
+          }
+        }
+      }
+    },
+    "While connected, an iPad you allowed receives your panel, the names and icons of the apps on this Mac, the names of your shortcuts, the app in front, what is playing, the volume and the processor, memory and network figures.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enquanto está ligado, um iPad que permitiu recebe o seu painel, os nomes e ícones das apps deste Mac, os nomes dos seus atalhos, a app à frente, o que está a tocar, o volume e os valores do processador, da memória e da rede."
+          }
+        }
+      }
+    },
+    "Your Panel": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O seu painel"
+          }
+        }
+      }
+    },
+    "Your panel, notes, images and paired iPads are kept on your devices. There are no accounts, ads or usage tracking.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O painel, as notas, as imagens e os iPads emparelhados ficam nos seus aparelhos. Não há contas, anúncios nem registo de utilização."
+          }
+        }
+      }
+    },
+    "“%@” is paired": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” está emparelhado"
+          }
+        }
+      }
+    },
+    "“At this pace” is an estimate by this app, from your average use since the limit last reset.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“A este ritmo” é uma estimativa desta app, a partir do uso médio desde a última renovação do limite."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

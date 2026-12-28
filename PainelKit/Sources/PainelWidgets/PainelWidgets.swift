@@ -1,0 +1,1 @@
+// PainelWidgets: ver ARQUITETURA.md

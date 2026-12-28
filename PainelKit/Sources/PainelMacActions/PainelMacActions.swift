@@ -1,0 +1,1 @@
+// PainelMacActions: ver ARQUITETURA.md

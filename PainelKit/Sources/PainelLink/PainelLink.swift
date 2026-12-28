@@ -1,0 +1,1 @@
+// PainelLink: ver ARQUITETURA.md
