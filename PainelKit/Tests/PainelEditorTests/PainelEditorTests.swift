@@ -206,6 +206,21 @@ import AppKit
         #expect(kinds == Set(ActionKind.allCases))
     }
 
+    @Test func iPadAppsNeedNoMac() throws {
+        let apps = PadApp.all
+        #expect(Set(apps.map(\.address)).count == apps.count)
+        for app in apps {
+            #expect(URL(string: app.address)?.scheme != nil && app.action.isLocal && app.action.problem(pages: []) == nil, "\(app.name)")
+            #expect(NSImage(systemSymbolName: app.symbol, accessibilityDescription: nil) != nil, "\(app.symbol)")
+        }
+        // O ícone verdadeiro só quando o Mac o tem.
+        let mail = try #require(PadApp.named("message://"))
+        #expect(mail.icon(MacCatalog()) == .symbol("envelope"))
+        #expect(mail.icon(MacCatalog(apps: [MacApp(bundleID: "com.apple.mail", name: "Mail")])) == .app(bundleID: "com.apple.mail"))
+        #expect(DeckAction.openOnPad(address: "", name: "").problem(pages: []) != nil)
+        #expect(DeckAction.openOnPad(address: "javascript:1", name: "").problem(pages: []) != nil)
+    }
+
     @Test func libraryOpensOnAppsWhenThereAreAny() {
         #expect(LibraryItem.Group.initial(MacCatalog()) == .keys)
         #expect(LibraryItem.Group.initial(MacCatalog(apps: [MacApp(bundleID: "a.b", name: "App")])) == .apps)

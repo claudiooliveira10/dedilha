@@ -5,6 +5,8 @@ public indirect enum DeckAction: Codable, Sendable, Hashable {
     case none
     case openApp(bundleID: String, name: String)
     case openURL(String)
+    /// Abre uma app do próprio iPad pelo endereço dela ("youtube://"). No Mac não faz nada.
+    case openOnPad(address: String, name: String)
     /// Atalho da app Atalhos, com texto de entrada opcional.
     case runShortcut(name: String, input: String?)
     case media(MediaCommand)
@@ -21,7 +23,7 @@ public indirect enum DeckAction: Codable, Sendable, Hashable {
 
     /// Verdadeiro se o próprio aparelho a resolve, sem o Mac.
     public var isLocal: Bool {
-        switch self { case .none, .openPage, .goBack: true; default: false }
+        switch self { case .none, .openPage, .goBack, .openOnPad: true; default: false }
     }
 }
 

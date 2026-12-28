@@ -4,22 +4,23 @@ import PainelStore
 
 /// Tipos de ação tal como se escolhem no editor.
 enum ActionKind: String, CaseIterable, Identifiable {
-    case none, app, website, shortcut, copyText
+    case none, app, website, padApp, shortcut, copyText
     case media, volume, micMute
     case keepAwake, screenshot, screenSaver
     case page, back, sequence
 
     var id: Self { self }
 
-    static let groups: [[ActionKind]] = [[.none], [.app, .website, .shortcut, .copyText], [.media, .volume, .micMute], [.keepAwake, .screenshot, .screenSaver], [.page, .back], [.sequence]]
+    static let groups: [[ActionKind]] = [[.none], [.app, .website, .shortcut, .copyText], [.padApp], [.media, .volume, .micMute], [.keepAwake, .screenshot, .screenSaver], [.page, .back], [.sequence]]
     /// Dentro de uma sequência só entra o que o Mac executa; o Mac salta as mudanças de página.
-    static let stepGroups: [[ActionKind]] = [groups[1], groups[2], groups[3]]
+    static let stepGroups: [[ActionKind]] = [groups[1], groups[3], groups[4]]
 
     init(_ action: DeckAction) {
         self = switch action {
         case .none: .none
         case .openApp: .app
         case .openURL: .website
+        case .openOnPad: .padApp
         case .runShortcut: .shortcut
         case .copyText: .copyText
         case .media: .media
@@ -39,6 +40,7 @@ enum ActionKind: String, CaseIterable, Identifiable {
         case .none: loc("Nothing")
         case .app: loc("Open App")
         case .website: loc("Open Link")
+        case .padApp: loc("Open iPad App")
         case .shortcut: loc("Run Shortcut")
         case .copyText: loc("Copy Text")
         case .media: loc("Music Control")
@@ -58,6 +60,7 @@ enum ActionKind: String, CaseIterable, Identifiable {
         case .none: "square.dashed"
         case .app: "app"
         case .website: "globe"
+        case .padApp: "ipad.landscape"
         case .shortcut: "square.stack.3d.up"
         case .copyText: "doc.on.clipboard"
         case .media: "playpause"
@@ -78,6 +81,7 @@ enum ActionKind: String, CaseIterable, Identifiable {
         case .none: .none
         case .app: .openApp(bundleID: "", name: "")
         case .website: .openURL("")
+        case .padApp: .openOnPad(address: "", name: "")
         case .shortcut: .runShortcut(name: "", input: nil)
         case .copyText: .copyText("")
         case .media: .media(.playPause)
@@ -102,6 +106,7 @@ extension DeckAction {
         case .none: loc("New Key")
         case .openApp(_, let name): name.isEmpty ? ActionKind.app.title : name
         case .openURL(let text): URL(string: text)?.host()?.replacing(/^www\./, with: "") ?? ActionKind.website.title
+        case .openOnPad(_, let name): name.isEmpty ? ActionKind.padApp.title : name
         case .runShortcut(let name, _): name.isEmpty ? ActionKind.shortcut.title : name
         case .media(let command): command.title
         case .volume(let command): command.title
@@ -113,6 +118,7 @@ extension DeckAction {
     func suggestedIcon(pages: [Page]) -> TileIcon {
         switch self {
         case .openApp(let bundleID, _) where !bundleID.isEmpty: .app(bundleID: bundleID)
+        case .openOnPad(let address, _): .symbol(PadApp.named(address)?.symbol ?? ActionKind.padApp.symbol)
         case .media(let command): .symbol(command.symbol)
         case .volume(let command): .symbol(command.symbol)
         case .openPage(let id): pages.first { $0.id == id }?.icon ?? .symbol(ActionKind.page.symbol)
@@ -125,6 +131,7 @@ extension DeckAction {
         switch self {
         case .openApp(let bundleID, _): return bundleID.isEmpty ? loc("Choose an app.") : nil
         case .openURL(let text): return LinkCheck(text).problem
+        case .openOnPad(let address, _): return address.isEmpty ? loc("Choose an app.") : LinkCheck(address).problem
         case .runShortcut(let name, _): return name.isEmpty ? loc("Choose a shortcut or type its name.") : nil
         case .copyText(let text): return text.isEmpty ? loc("Type the text to copy.") : nil
         case .openPage(let id): return pages.contains { $0.id == id } ? nil : loc("This page no longer exists. Choose another.")

@@ -58,6 +58,16 @@ struct ActionFields: View {
             }
         case .openURL(let text):
             LinkField(link: Binding(get: { text }, set: { action = .openURL($0) }))
+        case .openOnPad(let address, let name):
+            Picker(loc("App"), selection: Binding(get: { PadApp.named(address)?.address ?? "" }, set: { action = PadApp.named($0)?.action ?? .openOnPad(address: "", name: "") })) {
+                Text(loc("Another App")).tag("")
+                ForEach(PadApp.all) { Text($0.name).tag($0.address) }
+            }
+            if PadApp.named(address) == nil {
+                NameField(title: loc("App name"), text: Binding(get: { name }, set: { action = .openOnPad(address: address, name: $0) }))
+                LinkField(link: Binding(get: { address }, set: { action = .openOnPad(address: $0, name: name) }), warns: false)
+            }
+            Text(loc("Opens the app on this iPad, without the Mac. The iPad only opens apps that have an address, such as youtube://.")).font(.footnote).foregroundStyle(.secondary)
         case .runShortcut(let name, let input):
             NameField(title: loc("Shortcut name"), text: Binding(get: { name }, set: { action = .runShortcut(name: $0, input: input) }))
             Button(loc("Choose from the List…")) { sheet = .shortcut }
@@ -100,6 +110,7 @@ struct ActionFields: View {
 /// Endereço web: guarda-se já com "https://", mas o texto escrito não salta debaixo dos dedos.
 private struct LinkField: View {
     @Binding var link: String
+    var warns = true
     @State private var typed = ""
 
     var body: some View {
@@ -113,7 +124,7 @@ private struct LinkField: View {
             .onChange(of: typed) { let new = LinkCheck.normalised(typed); if new != link { link = new } }
             .onChange(of: link) { if LinkCheck.normalised(typed) != link { typed = link } }
             .onSubmit { typed = link }
-        if LinkCheck(link) == .needsConfirmation {
+        if warns, LinkCheck(link) == .needsConfirmation {
             Text(loc("This link opens another app. The Mac asks before opening it.")).font(.footnote).foregroundStyle(.secondary)
         }
     }

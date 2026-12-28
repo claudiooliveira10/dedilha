@@ -7,6 +7,7 @@ import PainelModel
 @MainActor @Observable final class AIUsageSource {
     private(set) var folders: [AIUsage.Service: URL] = [:]
     private(set) var latest: [AIUsage.Service: AIUsage] = [:]
+    @ObservationIgnored private var changes: [AIUsage.Service: Date] = [:]
     @ObservationIgnored private let defaults = UserDefaults.standard
 
     /// Escreve só os limites; um começo de sessão ainda sem limites não apaga os anteriores.
@@ -27,11 +28,16 @@ import PainelModel
         guard !folders.isEmpty else { latest = [:]; return nil }
         var found: [AIUsage.Service: AIUsage] = [:]
         for (service, folder) in folders {
-            found[service] = await Task.detached(priority: .utility) {
+            let known = latest[service], seen = changes[service]
+            let (usage, change) = await Task.detached(priority: .utility) {
                 let isOpen = folder.startAccessingSecurityScopedResource()
                 defer { if isOpen { folder.stopAccessingSecurityScopedResource() } }
-                return AIUsageReader.read(service, in: folder)
-            }.value ?? latest[service]
+                let change = AIUsageReader.lastChange(service, in: folder)
+                if let known, let change, change == seen { return (known as AIUsage?, change as Date?) }
+                return (AIUsageReader.read(service, in: folder), change)
+            }.value
+            found[service] = usage ?? latest[service]
+            changes[service] = change
         }
         latest = found.filter { folders[$0.key] != nil }
         return AIUsage.Service.allCases.compactMap { latest[$0] }

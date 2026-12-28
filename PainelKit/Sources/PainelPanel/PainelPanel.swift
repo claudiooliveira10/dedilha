@@ -21,6 +21,7 @@ public struct PanelView: View {
 
     @Environment(WidgetData.self) private var data: WidgetData
     @Environment(\.panelTheme) private var theme
+    @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var feedback = PanelFeedback()
     /// Páginas percorridas; a última é a atual.
@@ -324,6 +325,7 @@ public struct PanelView: View {
         case .none: feedback.tell(.noAction)
         case .openPage(let id): open(id)
         case .goBack: goBack()
+        case .openOnPad(let address, _): openHere(address, tile.id)
         case .sequence:
             let steps = action.flattened
             guard !steps.isEmpty else { return feedback.tell(.noAction) }
@@ -333,6 +335,18 @@ public struct PanelView: View {
             if steps.contains(where: \.action.isLocal), !needsMac || data.isConnected { follow(steps, of: tile.id) }
         default: send(tile, action)
         }
+    }
+
+    /// Abre uma app deste iPad. O sistema só diz se conseguiu.
+    private func openHere(_ address: String, _ tile: UUID) {
+        #if os(macOS)
+        feedback.tell(.onlyOnPad)
+        #else
+        guard let url = URL(string: address), let scheme = url.scheme?.lowercased(), !["file", "javascript", "data"].contains(scheme) else {
+            return feedback.show(.failed(.invalidURL), on: tile, notice: .padAppMissing)
+        }
+        openURL(url) { opened in if !opened { feedback.show(.failed(.appNotFound), on: tile, notice: .padAppMissing) } }
+        #endif
     }
 
     private func send(_ tile: Tile, _ action: DeckAction) {
@@ -347,6 +361,7 @@ public struct PanelView: View {
                 switch step.action {
                 case .openPage(let id): open(id)
                 case .goBack: goBack()
+                case .openOnPad(let address, _): openHere(address, tile)
                 default: break
                 }
                 if step.delayAfter > 0 { try? await Task.sleep(for: .seconds(step.delayAfter)) }
@@ -460,6 +475,8 @@ extension DeckAction {
 
 private extension PanelNotice {
     static var noAction: PanelNotice { .init(symbol: "hand.tap", title: text("This key does nothing yet"), advice: text("Edit the panel and choose an action for it.")) }
+    static var onlyOnPad: PanelNotice { .init(symbol: "ipad.landscape", title: text("This key is for the iPad"), advice: text("Tap it on the iPad to open the app there.")) }
+    static var padAppMissing: PanelNotice { .init(symbol: "ipad.landscape", title: text("The iPad didn’t open this app"), advice: text("It may not be installed on this iPad. Edit the key to choose another.")) }
     static var missingPage: PanelNotice { .init(title: text("Page not found"), advice: text("It was deleted. Edit the key to choose another page.")) }
     static var firstPage: PanelNotice { .init(symbol: "arrow.uturn.backward", title: text("Nothing to go back to"), advice: text("You’re already on the first page.")) }
     static var noRoom: PanelNotice { .init(symbol: "square.grid.3x3.fill", title: text("No room here"), advice: text("Make another key smaller, or add rows to the page.")) }

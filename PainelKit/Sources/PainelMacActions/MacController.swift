@@ -240,7 +240,7 @@ public enum AddressAnswer: Sendable { case no, once, always }
 
     /// Devolve o resultado final. `onRunning` é chamado uma vez se a ação passar de um segundo.
     /// Um resultado `.running` quer dizer que a ação foi entregue à app Atalhos, que não informa quando acaba.
-    /// `openPage` e `goBack` são do aparelho que mostra o painel: aqui não fazem nada.
+    /// `openPage`, `goBack` e `openOnPad` são do aparelho que mostra o painel: aqui não fazem nada.
     public func perform(_ a: DeckAction, onRunning: (() -> Void)? = nil) async -> ActionOutcome {
         guard Validation.stepCount(a) <= Validation.maxSteps else { return .failed(.unknown) }
         let notice = onRunning.map { report in
@@ -256,7 +256,7 @@ public enum AddressAnswer: Sendable { case no, once, always }
 
     private func run(_ action: DeckAction) async -> ActionOutcome {
         switch action {
-        case .none, .openPage, .goBack: return .done
+        case .none, .openPage, .goBack, .openOnPad: return .done
         case .openApp(let bundleID, _): return await openApp(bundleID)
         case .openURL(let text): return await openURL(text)
         case .runShortcut(let name, let input): return await runShortcut(name, input: input)

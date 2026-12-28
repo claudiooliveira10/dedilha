@@ -72,7 +72,7 @@ import PainelWidgets
         case .toggleMicMute: state.isMicMuted?.toggle()
         case .toggleKeepAwake: state.keepsAwake.toggle()
         case .sequence(let steps): for step in steps { simulate(step.action) }
-        case .none, .openURL, .runShortcut, .copyText, .openScreenshotTool, .startScreenSaver, .openPage, .goBack: break
+        case .none, .openURL, .openOnPad, .runShortcut, .copyText, .openScreenshotTool, .startScreenSaver, .openPage, .goBack: break
         }
         session.data.mac = state
     }

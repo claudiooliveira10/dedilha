@@ -110,6 +110,7 @@ private extension DeckAction {
         case .openApp(_, let name): name.isEmpty ? text("Open App") : name
         case .runShortcut(let name, _): name.isEmpty ? text("Run Shortcut") : name
         case .openURL(let address): address.isEmpty ? text("Open Web Address") : address
+        case .openOnPad(_, let name): name.isEmpty ? text("Open on the iPad") : name
         case .media(.playPause): text("Play/Pause")
         case .media(.next): text("Next Track")
         case .media(.previous): text("Previous Track")

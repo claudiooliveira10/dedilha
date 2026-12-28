@@ -6,7 +6,7 @@ import PainelWidgets
 /// Uma coisa que se pode juntar à página.
 struct LibraryItem: Identifiable {
     enum Group: String, CaseIterable, Identifiable {
-        case keys, widgets, apps, shortcuts
+        case keys, widgets, apps, padApps, shortcuts
         var id: Self { self }
         /// Quase sempre se quer juntar uma app; sem a lista do Mac, começa-se pelas teclas.
         @MainActor static func initial(_ catalog: MacCatalog) -> Self { catalog.apps.isEmpty ? .keys : .apps }
@@ -15,6 +15,7 @@ struct LibraryItem: Identifiable {
             case .keys: loc("Keys")
             case .widgets: loc("Widgets")
             case .apps: loc("Apps")
+            case .padApps: loc("iPad Apps")
             case .shortcuts: loc("Shortcuts")
             }
         }
@@ -54,6 +55,10 @@ enum TileLibrary {
                         width: $0.defaultSize.width, height: $0.defaultSize.height, needsMac: $0.needsMac)
         }
         items += catalog.apps.map { key(.openApp(bundleID: $0.bundleID, name: $0.name), id: "app.\($0.bundleID)", group: .apps) }
+        items += PadApp.all.map { app in
+            let icon = app.icon(catalog)
+            return LibraryItem(id: "pad.\(app.address)", group: .padApps, title: app.name, icon: icon, payload: .tile(.key(KeyTile(title: app.name, icon: icon, action: app.action))), needsMac: false)
+        }
         items += catalog.shortcuts.map { key(.runShortcut(name: $0, input: nil), id: "shortcut.\($0)", group: .shortcuts) }
         return items
     }

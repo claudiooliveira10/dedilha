@@ -1463,6 +1463,56 @@
           }
         }
       }
+    },
+    "It may not be installed on this iPad. Edit the key to choose another.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pode não estar instalada neste iPad. Edite a tecla para escolher outra."
+          }
+        }
+      }
+    },
+    "Open on the iPad": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir no iPad"
+          }
+        }
+      }
+    },
+    "Tap it on the iPad to open the app there.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque-lhe no iPad para abrir lá a app."
+          }
+        }
+      }
+    },
+    "The iPad didn’t open this app": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iPad não abriu esta app"
+          }
+        }
+      }
+    },
+    "This key is for the iPad": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta tecla é para o iPad"
+          }
+        }
+      }
     }
   }
 }

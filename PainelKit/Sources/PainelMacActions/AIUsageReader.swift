@@ -15,6 +15,14 @@ public enum AIUsageReader {
         }
     }
 
+    /// Quando mudou alguma coisa pela última vez: evita ler os ficheiros outra vez sem necessidade.
+    public static func lastChange(_ service: AIUsage.Service, in folder: URL) -> Date? {
+        switch service {
+        case .claude: modified(folder.appending(path: claudeFile))
+        case .codex: sessions(folder).map(\.1).max()
+        }
+    }
+
     // MARK: Claude
 
     private struct ClaudeStatus: Decodable {
@@ -40,10 +48,13 @@ public enum AIUsageReader {
     }
 
     private static func codex(_ folder: URL) -> AIUsage? {
-        let files = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: [.contentModificationDateKey])?
-            .compactMap { $0 as? URL }.filter { $0.pathExtension == "jsonl" }.compactMap { file in modified(file).map { (file, $0) } } ?? []
         // As sessões mais recentes; uma acabada de abrir pode ainda não ter limites.
-        return files.sorted { $0.1 > $1.1 }.prefix(5).compactMap { lastCodexLimits($0.0) }.max { $0.readAt < $1.readAt }
+        return sessions(folder).sorted { $0.1 > $1.1 }.prefix(5).compactMap { lastCodexLimits($0.0) }.max { $0.readAt < $1.readAt }
+    }
+
+    private static func sessions(_ folder: URL) -> [(URL, Date)] {
+        FileManager.default.enumerator(at: folder, includingPropertiesForKeys: [.contentModificationDateKey])?
+            .compactMap { $0 as? URL }.filter { $0.pathExtension == "jsonl" }.compactMap { file in modified(file).map { (file, $0) } } ?? []
     }
 
     private static func lastCodexLimits(_ file: URL) -> AIUsage? {

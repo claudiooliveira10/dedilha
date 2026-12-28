@@ -321,7 +321,7 @@ import SystemConfiguration
         aiPolling = on ? Task { [weak self] in
             while !Task.isCancelled {
                 await self?.refreshAIUsage()
-                try? await Task.sleep(for: .seconds(60))
+                try? await Task.sleep(for: .seconds(3))
             }
         } : nil
     }

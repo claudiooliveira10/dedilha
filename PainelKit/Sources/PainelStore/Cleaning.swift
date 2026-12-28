@@ -101,6 +101,8 @@ extension DeckAction {
             return .openApp(bundleID: bundleID.limited(to: Limits.name), name: name.limited(to: Limits.name))
         case .openURL(let url):
             return .openURL(url.limited(to: Limits.url))
+        case .openOnPad(let address, let name):
+            return .openOnPad(address: address.limited(to: Limits.url), name: name.limited(to: Limits.name))
         case .runShortcut(let name, let input):
             return .runShortcut(name: name.limited(to: Limits.name), input: input?.limited(to: Limits.text))
         case .copyText(let text):
