@@ -37,6 +37,33 @@ import Testing
         #expect(usage.windows == [.init(minutes: 300, used: 0.235, resetsAt: Date(timeIntervalSince1970: 1_798_315_336))])
     }
 
+    @Test func claudeAnswerGivesPercentagesAndResets() throws {
+        let now = Date(timeIntervalSince1970: 1_798_554_000) // 29-12-2026, 14:20 em Lisboa
+        let usage = try #require(AIUsageReader.claudeAnswer("""
+            Current session: 3% used · 51m of 5h · resets Dec 29 at 6:30pm (Europe/Lisbon)
+            Current week (all models): 38% used · day 5 of 7 · resets Jan 2 at 11pm (Europe/Lisbon)
+            Current week (Fable): 27% used · resets Dec 31 at 11pm (Europe/Lisbon)
+            """, at: now))
+        #expect(usage.windows.map(\.used) == [0.03, 0.38] && usage.readAt == now)
+        #expect(usage.windows.map(\.resetsAt.timeIntervalSince1970) == [1_798_569_000, 1_798_930_800])
+        let short = try #require(AIUsageReader.claudeAnswer("Current session: 0% used\nCurrent week (all models): 5% used · resets 12am (Europe/Lisbon)", at: now))
+        #expect(short.windows.map(\.resetsAt.timeIntervalSince1970) == [1_798_572_000, 1_798_588_800])
+    }
+
+    @Test func oldOrStrangeAnswersAreIgnored() {
+        #expect(AIUsageReader.claudeAnswer("Showing last-known usage\nCurrent session: 3% used · resets 6:30pm (Europe/Lisbon)", at: .now) == nil)
+        #expect(AIUsageReader.claudeAnswer("Usage: 0 input, 0 output", at: .now) == nil && AIUsageReader.codexAnswer("", at: .now) == nil)
+        #expect(AIUsageReader.codexAnswer(#"{"id":2,"error":{"code":-32600}}"#, at: .now) == nil)
+    }
+
+    @Test func codexAnswerIsFoundAmongOtherLines() throws {
+        let usage = try #require(AIUsageReader.codexAnswer("""
+            {"id":1,"result":{"userAgent":"x"}}
+            {"id":2,"result":{"rateLimits":{"primary":{"usedPercent":8,"windowDurationMins":300,"resetsAt":1798572089},"secondary":{"usedPercent":2,"windowDurationMins":10080,"resetsAt":1799131425}}}}
+            """, at: .now))
+        #expect(usage.windows.map(\.used) == [0.08, 0.02] && usage.windows.map(\.minutes) == [300, 10_080])
+    }
+
     @Test func damagedOrMissingFilesGiveNothing() throws {
         let root = try folder([AIUsageReader.claudeFile: "{", "a.jsonl": #"{"rate_limits""#])
         defer { try? FileManager.default.removeItem(at: root) }

@@ -23,6 +23,54 @@ public enum AIUsageReader {
         }
     }
 
+    // MARK: Respostas pedidas na hora
+
+    /// O que `claude -p "/usage"` escreve. `nil` se não trouxer valores, ou se só repetir os últimos conhecidos.
+    public static func claudeAnswer(_ text: String, at now: Date) -> AIUsage? {
+        guard !text.localizedCaseInsensitiveContains("last-known") else { return nil }
+        let windows = [(300, "Current session:"), (10_080, "Current week (all models):")].compactMap { minutes, title -> AIUsage.Window? in
+            guard let line = text.split(separator: "\n").first(where: { $0.hasPrefix(title) }),
+                  let percent = line.firstMatch(of: /(\d+(?:\.\d+)?)% used/).flatMap({ Double($0.1) }) else { return nil }
+            // Sem uso não há data de renovação.
+            guard let reset = resetDate(line, after: now) ?? (percent == 0 ? now + Double(minutes) * 60 : nil) else { return nil }
+            return .init(minutes: minutes, used: percent / 100, resetsAt: reset)
+        }
+        return windows.isEmpty ? nil : AIUsage(service: .claude, windows: windows, readAt: now)
+    }
+
+    /// Por exemplo, "resets Dec 29 at 6:30pm (Europe/Lisbon)" ou "resets 6:30pm (Europe/Lisbon)".
+    private static func resetDate(_ line: Substring, after now: Date) -> Date? {
+        guard let match = line.firstMatch(of: /resets (?:([A-Z][a-z]{2}) (\d+)(?:,| at) )?(\d+)(?::(\d+))?(am|pm) \(([^)]+)\)/),
+              let zone = TimeZone(identifier: String(match.6)), let hour = Int(match.3) else { return nil }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        var parts = DateComponents(hour: hour % 12 + (match.5 == "pm" ? 12 : 0), minute: match.4.flatMap { Int($0) } ?? 0)
+        if let name = match.1, let day = match.2 {
+            guard let month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].firstIndex(of: String(name)) else { return nil }
+            parts.month = month + 1
+            parts.day = Int(day)
+        }
+        // Um minuto de folga: o serviço arredonda a hora.
+        return calendar.nextDate(after: now - 60, matching: parts, matchingPolicy: .nextTime)
+    }
+
+    /// A resposta do Codex a `account/rateLimits/read`, entre as outras linhas que ele escreve.
+    public static func codexAnswer(_ text: String, at now: Date) -> AIUsage? {
+        struct Reply: Decodable { var result: Result }
+        struct Result: Decodable { var rateLimits: Limits }
+        struct Limits: Decodable { var primary: Limit?, secondary: Limit? }
+        struct Limit: Decodable { var usedPercent: Double, windowDurationMins: Int?, resetsAt: Double? }
+        for line in text.split(separator: "\n") {
+            guard let limits = try? JSONDecoder().decode(Reply.self, from: Data(line.utf8)).result.rateLimits else { continue }
+            let windows = [limits.primary, limits.secondary].compactMap { limit -> AIUsage.Window? in
+                guard let limit, let minutes = limit.windowDurationMins, let reset = limit.resetsAt else { return nil }
+                return window(minutes, limit.usedPercent, reset)
+            }
+            return windows.isEmpty ? nil : AIUsage(service: .codex, windows: windows, readAt: now)
+        }
+        return nil
+    }
+
     // MARK: Claude
 
     private struct ClaudeStatus: Decodable {

@@ -35,7 +35,7 @@ import SystemConfiguration
     @ObservationIgnored private var openWindows: Set<WindowID> = []
     @ObservationIgnored private let assets: AssetStore
     @ObservationIgnored private let browser = BrowserBridge()
-    @ObservationIgnored private var aiPolling: Task<Void, Never>?
+    @ObservationIgnored private var aiPolling: [Task<Void, Never>] = []
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private var tasks: [Task<Void, Never>] = []
     @ObservationIgnored private var problemExpiry: Task<Void, Never>?
@@ -106,7 +106,7 @@ import SystemConfiguration
 
     func stop() {
         tasks.forEach { $0.cancel() }
-        aiPolling?.cancel()
+        aiPolling.forEach { $0.cancel() }
         browser.stop()
         host.stop()
         mac.stop()
@@ -315,15 +315,35 @@ import SystemConfiguration
 
     func refreshAIUsage() async { mac.setAIUsage(await aiUsage.read()) }
 
+    func askAIUsage() async {
+        await aiUsage.ask()
+        await refreshAIUsage()
+    }
+
+    func setAIUsageMinutes(_ minutes: Int) {
+        aiUsage.setMinutes(minutes)
+        // Recomeça a contar com o intervalo novo.
+        if aiPolling.isEmpty { Task { await askAIUsage() } } else { pollAIUsage(true) }
+    }
+
     /// Só se leem as pastas enquanto houver um widget que mostre os limites.
     private func pollAIUsage(_ on: Bool) {
-        aiPolling?.cancel()
-        aiPolling = on ? Task { [weak self] in
-            while !Task.isCancelled {
-                await self?.refreshAIUsage()
-                try? await Task.sleep(for: .seconds(3))
-            }
-        } : nil
+        aiPolling.forEach { $0.cancel() }
+        guard on else { aiPolling = []; return }
+        aiPolling = [
+            Task { [weak self] in
+                while !Task.isCancelled {
+                    await self?.refreshAIUsage()
+                    try? await Task.sleep(for: .seconds(3))
+                }
+            },
+            Task { [weak self] in
+                while !Task.isCancelled, let minutes = self?.aiUsage.minutes, minutes > 0 {
+                    await self?.askAIUsage()
+                    try? await Task.sleep(for: .seconds(minutes * 60))
+                }
+            },
+        ]
     }
 
     // MARK: Ações

@@ -304,13 +304,24 @@
         }
       }
     },
-    "Claude Code gives its limits to its status line in Terminal, on Pro and Max plans, after the first answer. Use it once there before choosing the folder. The values update only when you use it in Terminal.": {
+    "Claude and Codex answer directly": {
       "extractionState": "manual",
       "localizations": {
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Claude Code dá os limites à linha de estado no Terminal, nos planos Pro e Max, depois da primeira resposta. Use-o lá uma vez antes de escolher a pasta. Os valores só se atualizam quando o usa no Terminal."
+            "value": "O Claude e o Codex respondem diretamente"
+          }
+        }
+      }
+    },
+    "Claude Code gives its limits to its status line in Terminal, on Pro and Max plans, after the first answer. Use it once there before choosing the folder. Without the direct answer above, the values update only when you use it in Terminal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Claude Code dá os limites à linha de estado no Terminal, nos planos Pro e Max, depois da primeira resposta. Use-o lá uma vez antes de escolher a pasta. Sem a resposta direta acima, os valores só se atualizam quando o usa no Terminal."
           }
         }
       }
@@ -326,13 +337,13 @@
         }
       }
     },
-    "Codex writes its limits on this Mac each time you use it. The value shown is from the last time.": {
+    "Codex writes its limits on this Mac each time you use it. Without the direct answer above, the value shown is from the last time.": {
       "extractionState": "manual",
       "localizations": {
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Codex escreve os limites neste Mac sempre que o usa. O valor mostrado é o da última vez."
+            "value": "O Codex escreve os limites neste Mac sempre que o usa. Sem a resposta direta acima, o valor mostrado é o da última vez."
           }
         }
       }
@@ -465,6 +476,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Editar o painel"
+          }
+        }
+      }
+    },
+    "Every %lld min": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A cada %lld min"
           }
         }
       }
@@ -685,6 +707,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Substitui o painel atual neste Mac e nos iPads ligados. Pode anular até sair da app."
+          }
+        }
+      }
+    },
+    "It saves a small script that lets the app ask Claude Code and Codex.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda um pequeno script que deixa a app perguntar ao Claude Code e ao Codex."
           }
         }
       }
@@ -953,6 +986,17 @@
         }
       }
     },
+    "Only when the files change": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só quando os ficheiros mudam"
+          }
+        }
+      }
+    },
     "Open": {
       "extractionState": "manual",
       "localizations": {
@@ -1180,6 +1224,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Painel"
+          }
+        }
+      }
+    },
+    "Paste this command in Terminal once": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole este comando uma vez no Terminal"
           }
         }
       }
@@ -1433,6 +1488,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Essa não é a pasta certa"
+          }
+        }
+      }
+    },
+    "The app asks Claude Code and Codex on this Mac how much you have used. This uses no tokens. It asks only while the widget is on a panel.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A app pergunta ao Claude Code e ao Codex, neste Mac, quanto já usou. Não gasta tokens. Só pergunta enquanto o widget estiver num painel."
           }
         }
       }
@@ -1736,6 +1802,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anular"
+          }
+        }
+      }
+    },
+    "Update": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar"
+          }
+        }
+      }
+    },
+    "Update Now": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar agora"
           }
         }
       }

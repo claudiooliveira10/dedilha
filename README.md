@@ -35,7 +35,7 @@ A extensão do Chrome está em `Extensao/` e carrega-se em `chrome://extensions`
 ## Limites conhecidos
 
 - O iPad só abre apps que tenham um endereço próprio (`youtube://`). O Relógio, a Calculadora e a Câmara, por exemplo, não deixam.
-- As percentagens do Claude chegam pela linha de estado do Claude Code no Terminal; não mudam com o uso noutras apps.
+- O uso de IA pergunta ao Claude Code e ao Codex instalados no Mac, com um pequeno script que se guarda uma vez (Definições › Uso de IA). O `claude -p /usage` não está documentado e pode mudar.
 - Ainda não foi testada em aparelhos com iPadOS 17 ou macOS 14, nem num Mac Intel.
 
 ## Testes
