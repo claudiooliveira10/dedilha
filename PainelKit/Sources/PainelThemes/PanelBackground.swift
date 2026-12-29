@@ -12,9 +12,7 @@ private struct BackgroundCanvas: View, Equatable {
     let theme: ResolvedTheme
 
     var body: some View {
-        if theme.increasedContrast {
-            theme.background
-        } else if theme.theme.pattern == .malha, #available(iOS 18, macOS 15, *) {
+        if theme.theme.pattern == .malha, #available(iOS 18, macOS 15, *) {
             mesh
         } else {
             Canvas(opaque: true) { ctx, size in PatternPainter(theme: theme, size: size).paint(ctx) }

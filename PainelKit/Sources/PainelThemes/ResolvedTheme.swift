@@ -60,16 +60,20 @@ public struct ResolvedTheme: Equatable, Sendable {
         self.increasedContrast = increasedContrast
         bg = c(p.background); bg2 = c(p.background2)
         let under = Span(bg, bg2), text = c(p.text), bgText = c(p.textOnBackground), border = c(p.border)
-        base = KeyColors(fill: c(p.key), fill2: c(p.key2), text: text, text2: c(p.text2), accent: c(p.accent),
-                         onAccent: c(p.onAccent), border: border, glow: c(p.accent), under: under, strong: increasedContrast)
-        on = KeyColors(painted: c(p.accent), preferred: [c(p.onAccent)], border: border, glow: c(p.accent), under: under, strong: increasedContrast)
         var m = bg2
         for step in 1...60 {
             let next = bg2.mixed(border, Double(step) / 100)
             guard bgText.contrast(with: next) >= 4.6 else { break }
             m = next
         }
+        base = KeyColors(fill: c(p.key), fill2: c(p.key2), text: text, text2: c(p.text2), accent: c(p.accent),
+                         onAccent: c(p.onAccent), border: border, glow: c(p.accent), under: under, motif: m, strong: increasedContrast)
+        // Se nem assim o contorno se distinguir do desenho do fundo, suaviza-se o desenho.
+        if increasedContrast {
+            for step in stride(from: 1.0, through: 0, by: -0.05) where base.border.contrast(with: m) < 3 { m = bg2.mixed(m, step) }
+        }
         motif = m
+        on = KeyColors(painted: c(p.accent), preferred: [c(p.onAccent)], border: border, glow: c(p.accent), under: under, motif: m, strong: increasedContrast)
         background = bg.color; background2 = bg2.color
         textOnBackground = bgText.color
         self.border = base.border.color
@@ -83,7 +87,7 @@ public struct ResolvedTheme: Equatable, Sendable {
         if isOn { return on }
         guard let tint = tint.flatMap(RGB.init(hex:)) else { return base }
         return KeyColors(painted: tint, preferred: [base.text, base.fill], border: tint.mixed(base.text, 0.35), glow: tint,
-                         under: Span(bg, bg2), strong: increasedContrast)
+                         under: Span(bg, bg2), motif: motif, strong: increasedContrast)
     }
 
     // MARK: Letra
@@ -135,13 +139,15 @@ struct KeyColors: Hashable, Sendable {
     var ok, warning, error: RGB
     var isDark: Bool
 
-    init(fill: RGB, fill2: RGB, text: RGB, text2: RGB, accent: RGB, onAccent: RGB, border: RGB, glow: RGB, under: Span, strong: Bool) {
+    init(fill: RGB, fill2: RGB, text: RGB, text2: RGB, accent: RGB, onAccent: RGB, border: RGB, glow: RGB, under: Span, motif: RGB, strong: Bool) {
         self.fill = fill; self.fill2 = fill2; self.text = text; self.accent = accent; self.onAccent = onAccent; self.glow = glow
         self.text2 = strong ? text : text2
         isDark = text.luminance > fill.luminance
         let own = Span(fill, fill2)
         if strong {
-            let shared = border.adjusted(over: [under, own], minimum: 3)
+            // De preferência, o contorno distingue-se também do desenho do fundo.
+            let drawn = [under, Span(under.b, motif), own], ideal = border.adjusted(over: drawn, minimum: 3)
+            let shared = ideal.contrast(over: drawn) >= 3 ? ideal : border.adjusted(over: [under, own], minimum: 3)
             let works = shared.contrast(over: [under, own]) >= 3
             self.border = works ? shared : border.adjusted(over: [under], minimum: 3)
             innerLine = works ? shared : border.adjusted(over: [own], minimum: 3)
@@ -168,7 +174,7 @@ struct KeyColors: Hashable, Sendable {
     }
 
     /// Superfície de cor livre (tecla pintada ou ligada): escolhe a tinta que se lê melhor.
-    init(painted fill: RGB, preferred: [RGB], border: RGB, glow: RGB, under: Span, strong: Bool) {
+    init(painted fill: RGB, preferred: [RGB], border: RGB, glow: RGB, under: Span, motif: RGB, strong: Bool) {
         let own = [Span(fill, fill)]
         let text = preferred.first { $0.contrast(with: fill) >= 4.5 }
             ?? (RGB.white.contrast(over: own) >= RGB.black.contrast(over: own) ? .white : .black)
@@ -176,7 +182,7 @@ struct KeyColors: Hashable, Sendable {
         let fill2 = fill.lightened(by: text.luminance > fill.luminance ? -0.06 : 0.06)
         let soft = text.mixed(fill, 0.15)
         self.init(fill: fill, fill2: fill2, text: text, text2: soft.worstContrast(over: fill, fill2) >= 4.5 ? soft : text,
-                  accent: text, onAccent: fill, border: border, glow: glow, under: under, strong: strong)
+                  accent: text, onAccent: fill, border: border, glow: glow, under: under, motif: motif, strong: strong)
         ok = text; warning = text; error = text
     }
 

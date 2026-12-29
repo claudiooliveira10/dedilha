@@ -86,7 +86,7 @@ struct TileBase: View, Equatable {
             ctx.fill(sweep(path, dx: 0, dy: u * 1.3), with: .linearGradient(Gradient(colors: [sideColor.color, sideColor.lightened(by: -0.07).color]),
                 startPoint: CGPoint(x: 0, y: size.height * 0.8), endPoint: CGPoint(x: 0, y: size.height)))
         }
-        if t.border == .brilho, !theme.increasedContrast {
+        if t.border == .brilho {
             for (width, blur, opacity) in [(u * 1.4, u * 1.8, 0.55), (u * 0.6, u * 0.5, 0.7)] {
                 var halo = ctx
                 halo.addFilter(.blur(radius: blur))
@@ -129,15 +129,14 @@ struct TileFace: View, Equatable {
         let shape = TileShape(t.shape, isWidget: isWidget), path = shape.path(in: rect)
         var inside = ctx
         inside.clip(to: path)
-        if theme.increasedContrast {
-            inside.fill(Path(rect), with: .color(colors.fill.color))
-            if colors.innerLine != colors.border { inside.stroke(path, with: .color(colors.innerLine.color), lineWidth: 8) }
-            inside.stroke(path, with: .color(colors.border.color), lineWidth: 5)
-            return
-        }
         MaterialPainter(rect: path.boundingRect, colors: colors, isWidget: isWidget, seed: seed).paint(t.material, in: inside)
         light(inside, path, u)
         border(ctx, inside, shape, rect, path, u)
+        // Aumentar Contraste reforça o contorno e mantém o tema: o iPad e o Mac continuam parecidos mesmo com definições diferentes.
+        if theme.increasedContrast {
+            if colors.innerLine != colors.border { inside.stroke(path, with: .color(colors.innerLine.color), lineWidth: 6) }
+            inside.stroke(path, with: .color(colors.border.color), lineWidth: 3.6)
+        }
     }
 
     private func light(_ inside: GraphicsContext, _ path: Path, _ u: CGFloat) {

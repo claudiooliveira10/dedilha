@@ -87,7 +87,7 @@ Assinaturas podem ganhar parâmetros com valor por omissão; nunca perder nem mu
 ## Correções obrigatórias vindas do controlo de qualidade
 - Movimento `inverte`: ao premir, TODO o conteúdo da tecla passa à cor da tecla.
 - Sobre o fundo do painel só se escreve com `textOnBackground` (nunca text2, acento ou cores de estado).
-- Teclas sem contorno visível têm de se distinguir pela sombra; com Aumentar Contraste, contorno de 3:1 contra fundo e tecla.
+- Teclas sem contorno visível têm de se distinguir pela sombra; com Aumentar Contraste, contorno de 3:1 contra fundo, desenho do fundo e tecla, e texto secundário igual ao principal. O resto do tema (desenho, material, costuras) mantém-se: não voltar a simplificá-lo, porque deixa o iPad diferente do Mac.
 - O tema segue o sistema por omissão. O iPad não vibra: não prometer vibração.
 - No iPad, erro TLS em `.waiting` é final. "Ligado" só depois de `welcome`.
 - Aceleradores: atalhos lentos ficam `running`; só há `timedOut` após prazo longo.

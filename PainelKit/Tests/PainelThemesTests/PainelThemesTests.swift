@@ -107,6 +107,7 @@ private func expectLegible(_ c: KeyColors, _ label: String) {
     }
 
     @Test func increasedContrastOutlineStandsOutFromKeyAndBackground() {
+        var weak: [String] = []
         for t in catalog.themes {
             let r = resolved(t, strong: true)
             #expect(r.base.border == r.base.innerLine, "\(t.id): em repouso basta uma linha")
@@ -115,7 +116,9 @@ private func expectLegible(_ c: KeyColors, _ label: String) {
                 #expect(c.innerLine.worstContrast(over: c.fill, c.fill2) >= 2.99, "\(t.id)")
                 #expect(c.text2 == c.text)
             }
+            if r.base.border.contrast(with: r.motif) < 2.99 { weak.append(t.id) }
         }
+        #expect(weak == [], "contorno fraco sobre o desenho do fundo")
     }
 
     @Test func anyCustomAccentBecomesLegible() {
